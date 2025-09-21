@@ -37,7 +37,7 @@ export default function Projects() {
         }}
       />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10 w-full max-w-7xl">
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 50 }}
@@ -45,12 +45,12 @@ export default function Projects() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl md:text-6xl font-bold mb-4">
+          <h2 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6 lg:mb-8">
             <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
               Project Showcase
             </span>
           </h2>
-          <p className="text-gray-400 text-lg">
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-400 px-2 sm:px-0">
             Explore my portfolio of innovative solutions
           </p>
         </motion.div>

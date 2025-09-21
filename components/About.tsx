@@ -12,7 +12,7 @@ export default function About() {
   });
 
   return (
-    <section id="about" className="py-20 relative overflow-hidden">
+    <section id="about" className="py-20 relative overflow-hidden scroll-mt-20">
       <div className="absolute inset-0 matrix-rain opacity-5" />
 
       <motion.div
@@ -27,25 +27,41 @@ export default function About() {
         }}
       />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10 w-full max-w-7xl">
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          initial={{ opacity: 0, y: 80, scale: 0.9 }}
+          animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+          transition={{
+            duration: 0.8,
+            ease: "easeOut",
+            type: "spring",
+            stiffness: 100,
+            damping: 20
+          }}
+          className="text-center mb-16 relative z-10"
         >
-          <h2 className="text-5xl md:text-6xl font-bold mb-4">
+          <h2 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 sm:mb-8 lg:mb-10">
             <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
               About Me
             </span>
           </h2>
-          <p className="text-gray-400 text-lg max-w-3xl mx-auto">
+          <motion.p
+            className="text-base xs:text-lg sm:text-xl md:text-2xl lg:text-3xl max-w-xs xs:max-w-sm sm:max-w-2xl md:max-w-4xl lg:max-w-5xl xl:max-w-6xl mx-auto leading-relaxed font-medium relative z-20 px-2 sm:px-0"
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            style={{
+              color: 'rgb(209, 213, 219)',
+              textShadow: '0 2px 8px rgba(0, 0, 0, 0.3)',
+              filter: 'none'
+            }}
+          >
             {personalInfo.bio}
-          </p>
+          </motion.p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 mb-12 sm:mb-16 lg:mb-20">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -152,14 +168,16 @@ export default function About() {
           transition={{ delay: 0.6 }}
           className="text-center"
         >
-          <motion.button
+          <motion.a
+            href="/my-resume.pdf"
+            download="Dimuthu_Jayalath_Resume.pdf"
             className="inline-flex items-center gap-3 px-8 py-4 rounded-lg bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-semibold hover:from-cyan-600 hover:to-purple-600 transition-all"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
             <FiDownload />
             Download Resume
-          </motion.button>
+          </motion.a>
         </motion.div>
       </div>
     </section>
